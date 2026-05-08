@@ -12,6 +12,7 @@ type Status =
   | "Preprint"
   | "Under peer review"
   | "Accepted"
+  | "Abstract submitted"
   | "In preparation"
   | "Draft";
 
@@ -26,6 +27,18 @@ type Pub = {
 };
 
 const publications: Pub[] = [
+  {
+    title:
+      "Multiscale Treatment Response Prediction with Calibrated Uncertainty for PET-Guided Adaptive Radiotherapy in Metastatic NSCLC",
+    authors:
+      "Faisal Yaseen, Daniel S. Hippe, Furqan Arshad, John Gennari, Stephen R. Bowen",
+    venue:
+      "RSNA 2026 — Radiological Society of North America Annual Meeting (Scientific Presentations)",
+    year: "2026",
+    status: "Abstract submitted",
+    note:
+      "Conformal-prediction framework for voxel-level PET response prediction (PET-BRIGHT, n=29; 97 lesions; 199K voxels). Variance-adaptive intervals (VarCP) cut interval width 8–10% at 90% coverage vs. fixed-width baselines.",
+  },
   {
     title:
       "Role of Sensory and Motor Local Field Potentials in the Encoding of Time Interval During a Voluntary Motor Timing Task",
@@ -104,17 +117,19 @@ const publications: Pub[] = [
 // Order: most active first, oldest last.
 const STATUS_ORDER: Record<Status, number> = {
   "Under peer review": 0,
-  "Accepted (minor revisions)": 1,
-  Accepted: 2,
-  Preprint: 3,
-  "In preparation": 4,
-  Draft: 5,
-  Published: 6,
+  "Abstract submitted": 1,
+  "Accepted (minor revisions)": 2,
+  Accepted: 3,
+  Preprint: 4,
+  "In preparation": 5,
+  Draft: 6,
+  Published: 7,
 };
 
 function statusColor(s: Status) {
   switch (s) {
     case "Under peer review":
+    case "Abstract submitted":
     case "Accepted (minor revisions)":
     case "Accepted":
       return "rgba(255, 220, 100, 0.95)"; // warm — in-flight

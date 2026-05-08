@@ -10,7 +10,7 @@ Before today's update, your public surface said: ML Scientist II at Wayfair, one
 
 The reality:
 
-- **Conference-level (peer-reviewed):** IEEE EMBS NER 2025 poster (co-author, neural decoding); IGARSS 2026 accepted (atmospheric science).
+- **Conference-level (peer-reviewed):** IEEE EMBS NER 2025 poster (co-author, neural decoding); IGARSS 2026 accepted (atmospheric science); RSNA 2026 abstract submitted (medical imaging / conformal prediction for PET-guided radiotherapy).
 - **Journal-level:** AQI paper accepted with minor revisions; Springer Nature *Discover Atmosphere* under peer review (5 reviewers, 1 report in).
 - **Preprint:** SSRN / Lancet collection.
 - **In writing:** NER 2025 full manuscript; INIMAP DARPA paper draft.
