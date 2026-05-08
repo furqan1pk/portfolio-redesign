@@ -1,0 +1,63 @@
+---
+title: "neuro-judge: an LLM-as-Judge framework you can actually trust"
+slug: "neuro-judge"
+date: "2026-05-26"
+description: "What I learned building an evaluation framework after running thousands of LLM evaluations in production."
+category: "ML Systems"
+draft: false
+---
+
+Most production teams using LLMs in pipelines do not have human-labeled ground truth at the scale they need. They use a model to judge another model's output, score it across criteria like accuracy, relevance, coherence, and call that an evaluation. This is LLM-as-Judge.
+
+It works. It also has more sharp edges than people admit. I built [neuro-judge](https://github.com/furqan1pk/neuro-judge) — an open-source Python package — because the LLM-as-Judge code I had been writing across projects kept hitting the same problems, and I wanted those problems solved in one place.
+
+## The thirty-second tour
+
+```bash
+pip install neuro-judge
+neuro-judge init                 # scaffold a config and sample data
+export ANTHROPIC_API_KEY=sk-...
+neuro-judge run --config eval.yaml
+```
+
+You get an HTML report. Radar charts per criterion, a score distribution, cost per judge, the raw reasoning each judge produced. You can also use it from Python:
+
+```python
+from neuro_judge import Evaluator
+
+evaluator = Evaluator(
+    judges=["claude-sonnet-4-6", "gpt-4o"],
+    criteria=["accuracy", "relevance", "coherence"],
+    consensus="mean",
+)
+run = evaluator.run(data="outputs.jsonl")
+run.to_html("report.html")
+```
+
+Your inputs are JSONL — one sample per line — with an input, an output, and an optional reference.
+
+## Three design decisions that mattered
+
+**Multiple judges, by default.** The single-judge LLM-as-Judge setup is the most common one in tutorials, and it is the worst one for production. A single judge has a single set of biases. It scores its own family of models too kindly. It misses the things its training data underweighted. neuro-judge defaults to two judges with mean consensus. You can configure more, or change the consensus rule (median, min, weighted) — but the default has to be sane, because most people will not change it.
+
+**Cost is first-class.** Every run reports tokens and dollars per criterion, per judge, per sample. This sounds like a logging detail. It is not. The reason most teams stop running comprehensive evals is that nobody wants to be the person who explains the API bill at the next standup. If you can see the cost in real time and project it before you run, you run more evals. Cheap evals are good evals.
+
+**Reports are HTML, not JSON.** Evaluating an evaluator is a human task. No engineer reads a JSON dump of 500 evaluation results to decide whether a prompt change was an improvement. They want to see the score distributions side by side, click into the disagreements, read what the judges actually said. neuro-judge ships a single self-contained HTML report you can open in a browser or attach to a Slack message.
+
+## What is still missing
+
+The current shape of neuro-judge is good for the case I built it for: scoring outputs against criteria, with consensus across judges. There are at least three things I want to add:
+
+- **Pairwise preference scoring.** Sometimes you do not want absolute scores; you want "is A better than B?" Pairwise judging is more reliable for fine-grained quality differences. The data model already supports it — the runner does not.
+- **Human-in-the-loop correction.** A workflow where I disagree with a judge's score, override it, and the override propagates to a re-fit weighting. Right now the judges are immutable.
+- **Eval-of-evals.** Periodically, I want to know if my judges have drifted. I can do this manually by rerunning a held-out gold set — but it should be a built-in command.
+
+Roadmap, not promises. Issues and PRs welcome.
+
+## What I learned building it
+
+The original plan was small. The shape now is bigger because every time I used it on a real workload I found a thing that was painful, fixed it, and the fix accreted. That is the right way to build tools — let actual use bend the API. Every API decision in neuro-judge is a scar from a real eval run.
+
+If you are building any LLM-powered pipeline at scale, you need an evaluator. You can write it yourself or you can use this one. Either way, please write a Saturday morning of code into making the bills visible — that single change will pay for itself before lunch.
+
+[neuro-judge on GitHub →](https://github.com/furqan1pk/neuro-judge)

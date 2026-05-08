@@ -1,0 +1,68 @@
+---
+title: "neuro-judge"
+slug: "neuro-judge"
+github: "https://github.com/furqan1pk/neuro-judge"
+status: "open-source"
+date: "2026-04-04"
+blurb: "An LLM-as-Judge framework with multi-judge consensus, cost tracking, and HTML reports. Built from production experience evaluating four GenAI pipelines at scale."
+metrics:
+  - label: "Language"
+    value: "Python 3.10+"
+  - label: "Install"
+    value: "pip install neuro-judge"
+  - label: "License"
+    value: "MIT"
+  - label: "Status"
+    value: "Alpha"
+tech:
+  - "Python"
+  - "Anthropic SDK"
+  - "OpenAI SDK"
+  - "Pydantic"
+  - "Click"
+  - "Jinja2"
+---
+
+## What it is
+
+A Python package and CLI for running LLM-as-Judge evaluations. You give it JSONL outputs from your model, a list of judge models, and a list of criteria. It runs each judge against each sample, aggregates by your chosen consensus rule, and emits a self-contained HTML report.
+
+## Why it exists
+
+Most LLM-as-Judge code people write has the same three problems:
+
+- **Single judge.** One model with one set of biases scoring everything.
+- **No cost visibility.** You learn what an eval cost when the bill arrives.
+- **JSON dumps as reports.** Nobody reads them. Decisions don't get made.
+
+neuro-judge solves all three by default. Multiple judges with consensus, real-time cost reporting per criterion, and an HTML report you can email.
+
+## Architecture (in one paragraph)
+
+```
+JSONL inputs
+   ↓
+Evaluator (config: judges + criteria + consensus rule)
+   ↓ per sample, per judge
+async judge calls (httpx + retries)
+   ↓
+consensus aggregation (mean / median / min / weighted)
+   ↓
+HTML report (Jinja2 templates) — radar charts, score distributions,
+                                 cost breakdown, raw judge reasoning
+```
+
+## What's in the repo
+
+- `src/neuro_judge/` — the package
+- `examples/` — runnable evals you can copy
+- `blog/` — drafts of the design notes
+- `pyproject.toml` — proper hatchling build, MIT licensed
+
+## Where it's been used
+
+Built and battle-tested across four production GenAI evaluation pipelines. The defaults — two-judge consensus, cost-first reporting — were chosen because they were what I needed at work, not because they were what the literature recommends.
+
+For the longer story behind it, see [the case study post](/writing/neuro-judge/).
+
+[View on GitHub →](https://github.com/furqan1pk/neuro-judge)

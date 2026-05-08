@@ -1,0 +1,67 @@
+---
+title: "I cut LLM eval cost 96% by changing my unit of reasoning"
+slug: "llm-eval-cost-reduction"
+date: "2026-05-12"
+description: "Why batching at the wrong granularity is the most expensive mistake in LLM pipelines."
+category: "ML Systems"
+draft: false
+---
+
+A few months ago I rewrote a production LLM evaluation pipeline. The cost dropped 96 percent. The accuracy went up. We did not change models, did not switch providers, did not fine-tune anything. The only thing that changed was what we asked the model to look at.
+
+This post is about the conceptual move, not the implementation. It generalizes.
+
+## The setup
+
+The pipeline validated structured tags on catalog items at a large e-commerce company. Each item had dozens of attribute-value pairs — color, material, dimensions, the kinds of facets shoppers filter on. The job was to flag tags that disagreed with the item's images, title, and description.
+
+The version I inherited handled this with what I will call **tag-batch prompting**: gather a handful of tags into a small batch, send them to the model with the item context, get back a verdict for each tag. Repeat until all tags are covered.
+
+This shape is intuitive. It is also how everyone starts. It feels efficient because each call processes "a batch" of work — and "batching" is one of those words that signals optimization.
+
+## The cost model nobody runs
+
+The cost of a tag-batch pipeline is roughly:
+
+```
+total_tokens = items × (tags_per_item / batch_size) × (context_tokens + tags_per_batch_tokens)
+```
+
+Two things hide here. First, the item context — title, description, image URLs — is duplicated into every batch call. If you have 50 tags split into 10 batches of 5, you are paying the context cost ten times to evaluate one item.
+
+Second, the model spends most of its reasoning re-grounding itself in what the item actually is. Every call begins with "OK, this is a velvet armchair, navy, mid-century..." before getting to the tag judgment. That re-grounding is mostly free in dollars but it bounds accuracy in ways that are hard to debug — the model is making narrow judgments without seeing the full picture.
+
+## The reframe
+
+Instead of asking the model to make many small judgments, give it the full item once and ask for one structured judgment over everything.
+
+```
+Here is the product: {title, description, images, all current tags}.
+Return a structured object correcting any tag that disagrees with what you see.
+```
+
+One call. One pass. Output a list of corrections with reasons.
+
+Cost falls because the context is paid for once instead of N times. Accuracy goes up because the model is reasoning over the whole product — it can catch tags that are individually plausible but inconsistent with each other (a "leather" material tag combined with a "knit upholstery" description, say) which a tag-batch model never sees together.
+
+The numbers were not subtle. Cost down 96 percent. A small accuracy bump on top of that, on a baseline that had been tuned for a year. It won an internal hackathon. I told everyone the trick was thinking about the unit of reasoning, not anything fancy.
+
+## When this pattern applies
+
+The pattern works when:
+
+- The task produces structured output that can be returned in a single response
+- The context is expensive to send
+- Cross-item reasoning matters (judging things in concert is better than judging them in isolation)
+
+The pattern does not work when:
+
+- You need low latency per item (you are now waiting for the whole item before any output streams)
+- Items are independent and the context is cheap (then small batches are fine)
+- Output exceeds the model's max output tokens
+
+## The general lesson
+
+When you reach for batching as a cost optimization, ask first: am I batching at the right granularity? "Batching" is not always smaller batches. Sometimes the cheapest batch is one big call that lets the model reason over rich context once, instead of many narrow calls that re-pay the context tax every time.
+
+If your LLM pipeline is expensive, the first place to look is not the model — it is the unit you are asking it to reason about.

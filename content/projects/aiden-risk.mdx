@@ -1,0 +1,62 @@
+---
+title: "aiden-risk"
+slug: "aiden-risk"
+github: "https://github.com/furqan1pk/aiden-risk"
+status: "production"
+date: "2026-04-05"
+blurb: "A multi-agent insurance assistant that splits intent classification and complex reasoning across two model tiers, paying for capability only when it's needed."
+metrics:
+  - label: "Stack"
+    value: "FastAPI + React"
+  - label: "Models"
+    value: "Haiku 4.5 + Sonnet 4.6"
+  - label: "Tier split"
+    value: "~80% Haiku / 20% Sonnet"
+  - label: "Domain"
+    value: "Commercial insurance"
+tech:
+  - "Python"
+  - "FastAPI"
+  - "Anthropic SDK"
+  - "React"
+  - "Vite"
+  - "Uvicorn"
+  - "Railway"
+---
+
+## What it is
+
+A conversational assistant for commercial insurance brokers. It does two things end users care about: generates Certificates of Insurance on request, and answers coverage questions against a real broker's policy data with specific numbers, not boilerplate.
+
+## The interesting design
+
+Intent classification — figuring out whether the user wants a COI, a policy lookup, a coverage question, or general chat — is a cheap task. Complex policy reasoning is not. Sending every message to a frontier model wastes cost on routing decisions a smaller model can make.
+
+The architecture splits the work:
+
+```
+user message
+   ↓
+Haiku 4.5  →  intent classifier + slot filler  (the cheap ~80%)
+   ↓
+   if "coverage_question" or "policy_lookup":
+      Sonnet 4.6 → reasoning over policy text   (the expensive ~20%)
+   if "coi_request":
+      deterministic flow + form generation
+```
+
+Most user turns never see the expensive model. The ones that do, see it because they need to. This is the same cost-batching insight from production GenAI work — pay for capability where it actually moves the answer, not as a default.
+
+## What's in the repo
+
+- `backend/` — FastAPI service. `main.py`, `agents/`, `services/`, `models/`, `ml/`.
+- `frontend/` — React + Vite chat UI.
+- `Claude.md.txt`, `PLAN.md` — the artifacts I write to keep the AI agents on rails.
+
+The README has a working local setup that gets you to "type 'I need a COI for my new job site' and watch it work" in under five minutes.
+
+## Status
+
+Production-ready local setup. Mock policy data for now; designed to swap in real broker policy data when the engagement opens up. Railway config in repo for deploy.
+
+[View on GitHub →](https://github.com/furqan1pk/aiden-risk)

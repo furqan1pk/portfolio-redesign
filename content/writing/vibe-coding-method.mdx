@@ -1,0 +1,88 @@
+---
+title: "Vibe coding five projects in eight weeks"
+slug: "vibe-coding-method"
+date: "2026-05-19"
+description: "How I ship complete side projects on weeknights, and what I had to unlearn from a decade of writing code by hand."
+category: "Vibe Coding"
+draft: false
+---
+
+In the last eight weeks, on evenings and weekends, I have shipped five side projects. None are polished products — they are all tools I wanted to exist. All of them work.
+
+- [neuro-judge](https://github.com/furqan1pk/neuro-judge) — an LLM-as-Judge evaluation framework
+- [aiden-risk](https://github.com/furqan1pk/aiden-risk) — a multi-agent insurance assistant with FastAPI backend
+- [ml-job-agent](https://github.com/furqan1pk/ml-job-agent) — Claude batch-scoring of ML jobs against my resume
+- [job-apply](https://github.com/furqan1pk/job-apply) — Playwright automation that submits Greenhouse and Lever applications
+- A handful of portfolio sites for friends, including the one you are reading
+
+I have an ML day job. I am not staying up until 3am writing code. I am supervising AI tools that write the code, and the part of my brain doing the actual work is a different part than the one I have used for a decade.
+
+This post is about how that supervision works — what changed in my method when I started vibe coding seriously, and what I had to unlearn.
+
+## What changed
+
+The hard part of building software is no longer typing. The hard part is deciding what to build, and recognizing when the agent has gone off the rails.
+
+When I write code by hand, I think one line at a time. When I supervise an agent, I think one feature at a time. The unit shifted. Most of my time goes into framing the next piece — what should exist, what constraints matter, what would surprise a future reader — and reviewing the diff that comes back.
+
+Reviewing is not reading every line. Reviewing is checking whether the diff matches the intent I had when I asked for it. If the agent added a feature flag I did not ask for, that is a defect even if every line compiles.
+
+## The method
+
+Every project starts with a CLAUDE.md (or AGENTS.md) at the root. It is short. Five lines:
+
+```
+This is a Python tool that scores job postings against my resume.
+Stack: Python, anthropic SDK, openpyxl. No web framework.
+Constraints: keep it under 500 LOC. Single config.py for tuning.
+Output: an Excel file. Don't build a UI.
+Style: write code like a senior IC who hates ceremony.
+```
+
+Then the loop:
+
+1. **Spec.** I describe the next feature in one paragraph in the chat. Not in detail — the intent and the constraint. "Add Greenhouse scraping. Use the existing job_search.py pattern. Don't add new deps."
+2. **Scaffold.** The agent edits files. I do not stop it to review.
+3. **Run.** I run the thing. If it works, I move on. If it errors, I paste the error in.
+4. **Fix.** Repeat 2 and 3 until the feature is shipped.
+5. **Stop.** The hardest step.
+
+Step 5 is the one nobody talks about. The default mode of an LLM is to keep helping. It will offer to add tests, to extract a helper, to handle an edge case you do not have. Every one of those offers is a yak you do not need to shave.
+
+My rule: if the agent suggests adding flexibility "for the future," I push back. Vibe-coded projects rot fast if you let them accumulate scaffolding. The thing that keeps them shippable is staying small.
+
+## What I had to unlearn
+
+A decade of code review instincts. When I read a diff, my muscle memory wants to suggest a cleaner abstraction, a more idiomatic pattern, a better variable name. Most of those suggestions are negative-leverage on a side project. They cost a round-trip with the agent and produce code that is no closer to working.
+
+The completionism reflex. I have a working migraine prediction notebook that I never published because the tests are not exhaustive. I have a half-finished neural decoding pipeline because I wanted the visualization to be perfect. Vibe coding works because I ship at 80 percent. The other 20 percent is where most of the time used to go and most of it never mattered.
+
+File-by-file thinking. I used to plan a refactor by listing files. Now I plan by listing user-visible behaviors. The agent figures out which files to touch.
+
+## What I still do by hand
+
+Three things.
+
+**Prompt engineering for production.** Every dollar matters. When I am tuning a prompt that will run a million times, I want to know exactly what tokens are in it and exactly what the model is doing with them. I write those by hand and test them like code.
+
+**Hard math.** Anything where I need to be sure the derivation is right — loss functions, signal processing, sampling logic. I write it by hand and I read every line.
+
+**Code I will need to debug at 2am.** If I can imagine being paged for it, I want to have written it.
+
+## The honest downsides
+
+The agents drift. Sometimes I come back to a project after a week and find the code does not match my memory of what I asked for. I read the recent diffs more carefully now.
+
+I depend on tools that occasionally have bad days. Twice in two months I have hit a model regression that broke a workflow I had been using fine. I keep escape hatches: I can always drop into hand-coding for the path I care about.
+
+I sometimes ship code I do not deeply understand. I mitigate by reading the parts that matter — the request flow, the data model, the prompt — and skimming the rest. The parts I read are the parts I would have written if I were doing it the old way.
+
+## The metric
+
+The metric I care about is whether I would have shipped the project at all without AI.
+
+For four of the five projects, the answer is no. I would have started, stalled at the third boring decision, and abandoned them. The vibe-coded versions are out, working, useful to me. That is the whole game.
+
+I am not arguing this is the future of all software. I am arguing it is the right way to build a particular kind of small, opinionated tool — the kind that answers a problem you have, that nobody else needed to exist, that you are willing to throw away if it stops being useful. The kind of tools senior engineers used to call "scripts" and not commit to source control.
+
+Now I commit them, and they have READMEs, and they live on GitHub. That is mostly the difference.

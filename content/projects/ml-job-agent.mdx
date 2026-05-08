@@ -1,0 +1,50 @@
+---
+title: "ml-job-agent"
+slug: "ml-job-agent"
+github: "https://github.com/furqan1pk/ml-job-agent"
+status: "open-source"
+date: "2026-03-13"
+blurb: "Scrapes ML/AI job listings, batch-scores each one against my resume with Claude, and outputs a color-coded Excel with a top-10 apply-now sheet."
+metrics:
+  - label: "Cost per run"
+    value: "~$0.30 / 200 jobs"
+  - label: "Wall time"
+    value: "~90 seconds"
+  - label: "API calls"
+    value: "8 jobs per call"
+  - label: "Output"
+    value: "Excel (.xlsx)"
+tech:
+  - "Python"
+  - "Anthropic SDK"
+  - "Apify SDK"
+  - "Pydantic"
+  - "openpyxl"
+---
+
+## What it is
+
+A CLI that finds ML/AI jobs posted in the last 24 hours from LinkedIn, Indeed, Greenhouse, and Lever, scores each one against my resume using Claude, and dumps a color-coded Excel with three sheets: all jobs, top 10 apply now, and stats.
+
+## The design choice that mattered
+
+Scoring 200 jobs one-API-call-at-a-time costs about five dollars per run. Batching eight jobs per call costs about thirty cents. The savings come from amortizing the resume context across multiple judgments instead of re-paying it 200 times.
+
+That single change — same model, same prompt, different unit — collapsed my cost by an order of magnitude and got me to a tool I would actually run twice a day.
+
+For the full walkthrough, see [the post](/writing/ml-job-agent/).
+
+## Why Excel and not a web app
+
+A web app would have meant auth, hosting, layout, and mobile. None of which I needed. What I needed was: sort by fit score, filter by source, click the apply link, archive the row. Excel does all of those in five seconds with no UI code.
+
+If you are building a tool you will be the only user of, the right interface is almost always a CLI plus a familiar file format.
+
+## What's in the repo
+
+- `src/agent.py` — the entry point
+- `src/job_search.py` — Apify scrapers + batch scoring
+- `config.py` — only file users edit (resume, batch size, source counts)
+- `requirements.txt`, `.env.example`
+
+[View on GitHub →](https://github.com/furqan1pk/ml-job-agent)

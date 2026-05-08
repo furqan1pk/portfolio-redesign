@@ -1,0 +1,61 @@
+---
+title: "Scoring 200 ML jobs against my resume for 30 cents"
+slug: "ml-job-agent"
+date: "2026-06-09"
+description: "A practical walkthrough of using batch inference to make a Claude-powered tool actually cheap."
+category: "Vibe Coding"
+draft: false
+---
+
+I am an ML scientist looking for senior IC roles. There are a lot of listings. Most do not fit me. Reading every job description by hand is the kind of task that, if I am honest, I would procrastinate on rather than do well.
+
+So I built [ml-job-agent](https://github.com/furqan1pk/ml-job-agent). It scrapes ML/AI listings from LinkedIn, Indeed, Greenhouse, and Lever, scores each one against my resume using Claude, and outputs a color-coded Excel with a "top 10 apply now" sheet. The whole run takes about three minutes and costs me less than thirty cents.
+
+This post is about the design choice that made that cost number possible.
+
+## The naive approach
+
+The first version called Claude once per job: send the resume and one job description, get back a fit score and a paragraph of reasoning, write it to a row.
+
+For 200 jobs that is 200 API calls. Round-trip latency dominates. On Sonnet 4.6, with the prompt I was using, this came out to a few cents per call — call it $4 to $8 for a full run. That is not catastrophic but it adds up. Worse, I was running it daily, sometimes twice. The bill scales with my obsessiveness about new listings, which is not a quality I want my pricing to be sensitive to.
+
+## The batch approach
+
+The fix is unsexy. Score eight jobs per call instead of one.
+
+| Approach | API calls | Cost (200 jobs, Sonnet 4.6) | Wall time |
+|---|---|---|---|
+| One job per call | 200 | ~$5.00 | ~6 min |
+| Eight jobs per call | 25 | ~$0.30 | ~90 sec |
+
+The savings come from amortizing the resume context across multiple judgments. The resume is the expensive part of every call — it is the same 800 tokens repeated 200 times. Sending it once with eight job descriptions and getting back eight scores collapses that overhead.
+
+The other thing batching does, which is harder to quantify but real: it makes me less guarded about running the tool. At $0.30 a run I will run it twice a day. At $5 a run I would run it weekly and miss listings. The cost number changed how I used the tool.
+
+## Why batch works for this task
+
+Job scoring is a particular shape of task. The model is doing parallel independent judgments. Each job's score does not depend on the previous job's. There is no chain of reasoning that needs to flow from one to the next.
+
+When that is the shape, batching is free leverage. The model has no trouble producing eight independent scores in one structured response, and the response format is something I can validate (Pydantic models, JSON schema) so I can be sure I get back exactly the eight rows I asked for.
+
+## When not to batch
+
+I do not batch chains of reasoning. If output A informs output B, the model needs to see A before producing B. Trying to batch those produces incoherent output and wastes the cost savings on retries.
+
+I do not batch latency-sensitive paths. The eight-jobs-per-call approach has worse single-job latency — you wait for the whole batch before the first row appears. For a daily Excel export I do not care. For a real-time UI I would.
+
+I do not batch when retries are expensive. If a batched call fails, I might need to retry all eight jobs. For my volume this is fine. For higher-stakes pipelines I would batch smaller and retry more.
+
+## The output design
+
+I shipped the output as Excel, not a web app. This is the second design choice that mattered, and it is one I think more side-project builders should make. Web apps have surface area. Auth, hosting, layout, mobile. None of which I needed.
+
+What I needed was: sort by fit score, filter by source, click the apply link, archive the row. Excel does all of those in five seconds without me writing them. The "top 10 apply now" sheet is just a separate worksheet with conditional formatting. There is no UI code in this project.
+
+If you are building a tool you will be the only user of, the right interface is almost always a CLI plus a familiar file format.
+
+## Same pattern, bigger stakes
+
+This is the same batching insight that drove a much larger production change at my day job — collapsing the number of LLM calls in a catalog evaluation pipeline by reasoning over the whole product instead of small attribute batches. I [wrote about that](/writing/llm-eval-cost-reduction/) separately. The mechanics are the same: re-paying context that the model does not need to re-read is the most expensive mistake you can make in an LLM pipeline. The cure is to ask the right batched question, not the same small question many times.
+
+[ml-job-agent on GitHub →](https://github.com/furqan1pk/ml-job-agent)

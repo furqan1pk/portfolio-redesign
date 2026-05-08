@@ -1,0 +1,59 @@
+---
+title: "What 100 neural recordings taught me about feature engineering"
+slug: "neural-spike-feature-engineering"
+date: "2026-06-02"
+description: "Decoding motor intent from spike trains is just time-series ML with weirder windows. Here's what transferred."
+category: "Neuroscience"
+draft: false
+---
+
+For about a year before I joined Wayfair, I worked at the Moxon Neurorobotics Lab at UC Davis. The work was decoding motor intent from cortical recordings — given a stream of neural spikes from electrodes implanted in the motor cortex, predict what movement the animal was trying to make. Brain-machine interfaces, in less precise words.
+
+I worked on Python pipelines for preprocessing, feature extraction, and dimensionality reduction across more than a hundred multi-session recordings. The work looks specialized. Most of the lessons are not. Three of them transferred directly to the GenAI work I do now.
+
+## What spike-train decoding actually is
+
+A neural recording is a binary time series. For each electrode, at each millisecond, you either record a spike or you do not. With 32 to 128 electrodes recorded for tens of minutes, you end up with a sparse high-dimensional binary array. The goal is to map that array to behavior — direction of arm movement, decision, reaction time.
+
+The standard pipeline:
+
+1. **Bin the spikes.** Choose a time window — say 50ms — and count spikes per electrode per window. This is the moment your data stops being events and becomes features.
+2. **Extract features per window.** Spike counts, firing rates, peristimulus time histograms (PSTHs).
+3. **Reduce dimensions.** PCA across electrodes, usually, before any model.
+4. **Train a decoder.** Linear, Kalman, neural network, depending on the question.
+
+That is the loop. The interesting part is what choices in steps 1 and 2 do to the rest.
+
+## Lesson 1: The right window matters more than the right model
+
+A classmate and I once spent two weeks trying to beat a baseline decoder. Different model architectures, different regularization, different cross-validation schemes. We moved the accuracy by less than one point. Then I tried a 100ms window instead of the 50ms that the lab had used since I joined. Two points up immediately.
+
+The unit of observation matters more than the model on top of it. When the temporal binning is wrong, the model is reading the wrong signal — making the model bigger does not fix that; it just learns the wrong thing more confidently.
+
+This generalizes directly to LLM evaluation work. The first question I now ask is not "which judge model" or "which prompt." It is "what is the unit I am asking the model to score?" An evaluation that scores a whole conversation is fundamentally different from one that scores each turn. The model is the same. The unit is the lever.
+
+## Lesson 2: PCA is a sanity check, not a feature
+
+The standard textbook flow is: bin the spikes, run PCA, take the top K components, train a decoder on those K components. People do this without thinking about it.
+
+The thing PCA is doing is not feature engineering — it is variance compression. If your top 10 components explain 95 percent of variance, that is a sanity signal: yes, there is signal here, and yes, it lives in roughly 10 dimensions. If the top 10 components explain 30 percent, something is broken upstream — bad alignment, bad binning, contaminated channels.
+
+In production ML, I now treat dimensionality reduction the same way. I do not ship a model that runs PCA in its forward pass. I run PCA once, in analysis, to confirm the data has the structure I think it has. If it does, I might or might not actually use the components — but the diagnostic was the value. If you are using PCA as a feature extractor in production, you are probably masking a feature problem you would rather know about.
+
+## Lesson 3: Multi-session generalization is the real evaluation
+
+Here is the worst trap in neural decoding. You train a decoder on data from session A, hold out 20 percent for validation, get 90 percent accuracy. You celebrate. Then you run it on session B from the same animal, and accuracy collapses. The neurons drifted overnight. The signal is real but the model overfit to session A's specific noise.
+
+The only meaningful evaluation in BMI is across-session, and ideally across-subject.
+
+This came back to me hard in LLM-as-Judge work. The default eval setup is: pick a hundred examples, score them, look at the distribution, ship. But your hundred examples are session A. The model in production sees session B every day. If you are not holding out on a different data slice — different time period, different user segment, different product category — your evaluation is reporting in-session accuracy, which is the kind of accuracy that does not generalize.
+
+The fix is mechanical: every eval suite has at least two slices, and the slice the model has not seen is the one whose number you trust.
+
+## What did not transfer
+
+The architecture choices. LSTMs versus Transformers versus modern state-space models is a separate conversation, and the answers in BMI are still being argued. The lessons that transferred were about features, not models — what to pay attention to before you train.
+
+Feature engineering quietly came back into fashion in the LLM era, just at a different layer. We do not engineer numerical features; we engineer the context we hand to the model. The choices about what to include, in what order, at what granularity — those are feature engineering choices. The neuroscience instinct of picking the window before the model is the same instinct, applied to a different substrate.
+
+If you have ever spent six months looking at peristimulus time histograms and a year working with LLMs, you may have noticed that "tokenization" and "binning" are basically the same problem at different scales. The engineers who handle both casually tend to be unusually good at this work. I think that is not a coincidence.

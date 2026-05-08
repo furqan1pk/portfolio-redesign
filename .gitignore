@@ -36,6 +36,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# claude code agent config (local only)
+.claude/
+
+# rss feed (regenerated at build time via prebuild script)
+/public/feed.xml
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
