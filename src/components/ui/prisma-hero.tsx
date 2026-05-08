@@ -81,10 +81,10 @@ export const WordsPullUpMultiStyle = ({ segments, className = "", style }: Words
 };
 
 const navItems = [
-  { label: "Projects", href: "/#projects" },
+  { label: "Work", href: "/#work" },
   { label: "Writing", href: "/writing/" },
-  { label: "Publications", href: "/publications/" },
-  { label: "Resume", href: "/resume/" },
+  { label: "Publications", href: "/#publications" },
+  { label: "Experience", href: "/#experience" },
   { label: "Contact", href: "/#contact" },
 ];
 
