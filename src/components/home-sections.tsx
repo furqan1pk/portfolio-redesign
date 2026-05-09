@@ -101,6 +101,78 @@ export function Lede() {
 }
 
 /* ────────────────────────────────────────────────────────────
+   Metrics — 4-up stat strip
+──────────────────────────────────────────────────────────── */
+
+const METRICS = [
+  { num: "$288K", label: "saved per 1M products", caption: "GenAI tag-validation @ Wayfair" },
+  { num: "96%", label: "cost reduction", caption: "Whole-product reasoning refactor" },
+  { num: "70%", label: "image inference cut", caption: "50-image batching, catalog cleanup" },
+  { num: "4", label: "production pipelines", caption: "Adopting my LLMaaJ framework" },
+];
+
+export function Metrics() {
+  return (
+    <section
+      className="border-b"
+      style={{
+        background: "var(--qd-paper)",
+        borderColor: "var(--qd-rule)",
+        padding: "0",
+      }}
+    >
+      <div className="qd-wrap">
+        <div className="grid grid-cols-2 md:grid-cols-4">
+          {METRICS.map((m, i) => (
+            <div
+              key={m.num}
+              className="px-6 py-9 md:px-8 md:py-12"
+              style={{
+                borderLeft:
+                  i === 0
+                    ? "none"
+                    : i % 2 === 0
+                    ? "1px solid var(--qd-rule)"
+                    : "1px solid var(--qd-rule)",
+                borderTop:
+                  i >= 2 ? "1px solid var(--qd-rule)" : "none",
+              }}
+            >
+              <div
+                className="font-medium leading-none tracking-[-0.04em]"
+                style={{
+                  fontFamily: "var(--qd-display)",
+                  fontSize: "clamp(38px, 5vw, 64px)",
+                  color: "var(--qd-ink)",
+                }}
+              >
+                {m.num}
+              </div>
+              <div
+                className="mt-3 text-[13px]"
+                style={{
+                  color: "var(--qd-accent-deep)",
+                  fontFamily: "var(--qd-serif)",
+                  fontStyle: "italic",
+                }}
+              >
+                {m.label}
+              </div>
+              <div
+                className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em]"
+                style={{ color: "var(--qd-ink-3)" }}
+              >
+                {m.caption}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ────────────────────────────────────────────────────────────
    Cost study — featured Wayfair narrative with simple chart
 ──────────────────────────────────────────────────────────── */
 
@@ -518,6 +590,7 @@ export function Work() {
 
 type Pub = {
   title: string;
+  /** Authors as an array. Wrap your own surname in `**...**` to bold it. */
   authors: string;
   venue: string;
   year: string;
@@ -526,29 +599,39 @@ type Pub = {
 };
 
 const PUBS: Pub[] = [
-  { title: "Multiscale Treatment Response Prediction with Calibrated Uncertainty for PET-Guided Adaptive Radiotherapy in Metastatic NSCLC", authors: "Yaseen, Hippe, Arshad, Gennari, Bowen", venue: "RSNA 2026", year: "2026", status: "Abstract submitted" },
-  { title: "Evaluation of Plant-Based Indoor Air Purification in Urban Environments in Pakistan", authors: "Nazir, Arshad, et al.", venue: "Springer Nature — Discover Atmosphere", year: "2026", status: "Under peer review" },
-  { title: "Remote Sensing of Urban Structure and Vegetation Effects on Atmospheric Pollutants", authors: "Nazir, Arshad, et al.", venue: "IGARSS 2026", year: "2026", status: "Accepted" },
-  { title: "Urban Air-Quality Assessment in Pakistan", authors: "Nazir, Arshad, et al.", venue: "AQI journal", year: "2026", status: "Accepted (minor revisions)" },
-  { title: "Air-Quality Preprint", authors: "Nazir, Arshad, et al.", venue: "SSRN — Lancet collection", year: "2026", status: "Preprint", link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6581360" },
-  { title: "Role of Sensory and Motor LFPs in Encoding Time Interval", authors: "Ghodrati, Lebedev, Arshad, Morelli, Moxon", venue: "IEEE EMBS NER 2025", year: "2025", status: "In preparation" },
-  { title: "INIMAP: Implantable Blood Pressure Sensor", authors: "Arshad, et al.", venue: "DARPA-funded — manuscript draft", year: "2024", status: "Draft" },
-  { title: "LiveDliver & HepOrganizer: A Digital No to Hepatitis in Pakistan", authors: "Abdul Ghafoor M., et al. (incl. Arshad)", venue: "ACM CHI EA", year: "2017", status: "Published" },
+  { title: "Multiscale Treatment Response Prediction with Calibrated Uncertainty for PET-Guided Adaptive Radiotherapy in Metastatic NSCLC", authors: "Yaseen, Hippe, **Arshad**, Gennari, Bowen", venue: "RSNA 2026", year: "2026", status: "Abstract submitted" },
+  { title: "Evaluation of Plant-Based Indoor Air Purification in Urban Environments in Pakistan", authors: "Nazir, **Arshad**, et al.", venue: "Springer Nature — Discover Atmosphere", year: "2026", status: "Under peer review" },
+  { title: "Remote Sensing of Urban Structure and Vegetation Effects on Atmospheric Pollutants", authors: "Nazir, **Arshad**, et al.", venue: "IGARSS 2026", year: "2026", status: "Accepted" },
+  { title: "Urban Air-Quality Assessment in Pakistan", authors: "Nazir, **Arshad**, et al.", venue: "AQI journal", year: "2026", status: "Accepted (minor revisions)" },
+  { title: "Air-Quality Preprint", authors: "Nazir, **Arshad**, et al.", venue: "SSRN — Lancet collection", year: "2026", status: "Preprint", link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6581360" },
+  { title: "Role of Sensory and Motor LFPs in Encoding Time Interval", authors: "Ghodrati, Lebedev, **Arshad**, Morelli, Moxon", venue: "IEEE EMBS NER 2025", year: "2025", status: "In preparation" },
+  { title: "INIMAP: Implantable Blood Pressure Sensor", authors: "**Arshad**, et al.", venue: "DARPA-funded — manuscript draft", year: "2024", status: "Draft" },
+  { title: "LiveDliver & HepOrganizer: A Digital No to Hepatitis in Pakistan", authors: "Abdul Ghafoor M., et al. (incl. **Arshad**)", venue: "ACM CHI EA", year: "2017", status: "Published" },
 ];
+
+/** Render an authors string with `**...**` segments wrapped in <strong>. */
+function renderAuthors(s: string) {
+  const parts = s.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={i} style={{ color: "var(--qd-ink)", fontWeight: 600 }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
 
 export function Publications() {
   return (
     <section className="qd-section" id="publications">
       <div className="qd-wrap">
-        <div className="qd-section-head flex items-baseline justify-between gap-6 flex-wrap">
-          <div>
-            <div className="qd-tag">Publications</div>
-            <h2 className="qd-h2">Research, <em>in flight</em>.</h2>
-            <p className="qd-sub">Peer review, preprints, conference papers, drafts.</p>
-          </div>
-          <Link href="/publications/" className="font-mono text-[12px] border-b pb-px" style={{ color: "var(--qd-ink)", borderColor: "var(--qd-rule-strong)" }}>
-            All publications →
-          </Link>
+        <div className="qd-section-head">
+          <div className="qd-tag">Publications</div>
+          <h2 className="qd-h2">Research, <em>in flight</em>.</h2>
+          <p className="qd-sub">Peer review, preprints, conference papers, drafts.</p>
         </div>
 
         <ul className="space-y-0">
@@ -575,7 +658,7 @@ export function Publications() {
                   {p.venue}
                 </p>
                 <p className="mt-1 text-[12px]" style={{ color: "var(--qd-ink-3)" }}>
-                  {p.authors}
+                  {renderAuthors(p.authors)}
                 </p>
               </div>
               <div className="font-mono text-[12px] tabular-nums md:text-right pt-1" style={{ color: "var(--qd-ink-3)" }}>
@@ -832,6 +915,15 @@ export function Contact() {
             Resume →
           </Link>
         </div>
+        <p
+          className="mt-10 text-[15px] italic"
+          style={{
+            color: "var(--qd-ink-3)",
+            fontFamily: "var(--qd-serif)",
+          }}
+        >
+          Off-hours: portrait photography. <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="border-b pb-px" style={{ color: "var(--qd-ink-2)", borderColor: "var(--qd-rule-strong)" }}>Instagram →</a>
+        </p>
       </div>
       <div
         className="mt-20 pt-6 flex flex-wrap justify-between font-mono text-[11px] uppercase tracking-[0.1em] qd-wrap"

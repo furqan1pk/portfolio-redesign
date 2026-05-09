@@ -1,11 +1,11 @@
 import { PrismaHero } from "@/components/ui/prisma-hero";
 import {
   Lede,
+  Metrics,
   CostStudy,
   Work,
   Publications,
   Experience,
-  Photography,
   Contact,
 } from "@/components/home-sections";
 
@@ -14,11 +14,11 @@ export default function Home() {
     <>
       <PrismaHero />
       <Lede />
+      <Metrics />
       <CostStudy />
       <Work />
       <Publications />
       <Experience />
-      <Photography />
       <Contact />
     </>
   );

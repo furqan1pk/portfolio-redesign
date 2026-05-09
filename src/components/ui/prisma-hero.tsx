@@ -129,6 +129,12 @@ const PrismaHero = () => {
           <div className="grid grid-cols-12 items-end gap-4">
 
             <div className="col-span-12 lg:col-span-8">
+              <p
+                className="mb-1 font-mono text-[10px] uppercase tracking-[0.22em] sm:mb-2 sm:text-[11px] md:text-xs"
+                style={{ color: "rgba(225, 224, 204, 0.7)" }}
+              >
+                ML Scientist · LLM Evaluation · Wayfair
+              </p>
               <h1
                 className="font-medium leading-[0.85] tracking-[-0.07em] text-[26vw] sm:text-[24vw] md:text-[22vw] lg:text-[20vw] xl:text-[19vw] 2xl:text-[20vw]"
                 style={{ color: CREAM }}
@@ -143,10 +149,22 @@ const PrismaHero = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                className="text-xs sm:text-sm md:text-base"
-                style={{ color: "rgba(225, 224, 204, 0.75)", lineHeight: 1.2 }}
+                className="text-sm sm:text-base md:text-lg"
+                style={{ color: "rgba(225, 224, 204, 0.85)", lineHeight: 1.35 }}
               >
-                ML Scientist II at Wayfair. I build GenAI systems at scale — from LLM pipelines saving $288K per million products to neural decoders for brain-machine interfaces.
+                ML Scientist II at Wayfair. I build GenAI systems at scale — from LLM pipelines saving{" "}
+                <em
+                  className="not-italic"
+                  style={{
+                    fontFamily: "var(--font-serif), Georgia, serif",
+                    fontStyle: "italic",
+                    color: "#E1E0CC",
+                    fontWeight: 500,
+                  }}
+                >
+                  $288K per million products
+                </em>{" "}
+                to neural decoders for brain-machine interfaces.
               </motion.p>
 
               <motion.a
