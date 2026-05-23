@@ -40,46 +40,6 @@ export const WordsPullUp = ({ text, className = "", showAsterisk = false, style 
   );
 };
 
-interface Segment {
-  text: string;
-  className?: string;
-}
-
-interface WordsPullUpMultiStyleProps {
-  segments: Segment[];
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const WordsPullUpMultiStyle = ({ segments, className = "", style }: WordsPullUpMultiStyleProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true });
-
-  const words: { word: string; className?: string }[] = [];
-  segments.forEach((seg) => {
-    seg.text.split(" ").forEach((w) => {
-      if (w) words.push({ word: w, className: seg.className });
-    });
-  });
-
-  return (
-    <div ref={ref} className={`inline-flex flex-wrap justify-center ${className}`} style={style}>
-      {words.map((w, i) => (
-        <motion.span
-          key={i}
-          initial={{ y: 20, opacity: 0 }}
-          animate={isInView ? { y: 0, opacity: 1 } : {}}
-          transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-          className={`inline-block ${w.className ?? ""}`}
-          style={{ marginRight: "0.25em" }}
-        >
-          {w.word}
-        </motion.span>
-      ))}
-    </div>
-  );
-};
-
 const navItems = [
   { label: "Work", href: "/#work" },
   { label: "Writing", href: "/writing/" },

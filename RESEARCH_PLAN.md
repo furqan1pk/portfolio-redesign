@@ -2,6 +2,8 @@
 
 How to surface your research output and reposition you as "applied ML scientist who *also* publishes."
 
+> **Status as of 2026-05-23:** The site has since been rebuilt as a one-pager. The standalone `/publications` route no longer exists — publications are now the `#publications` anchor section on the home page. References below have been updated. The "info gaps" table is still valid (titles + author orders not yet supplied).
+
 ---
 
 ## What changed in the story
@@ -22,9 +24,9 @@ That puts you in a different category. Hiring managers at AI-research-heavy comp
 
 ## What I shipped today
 
-1. **`/publications` route** with all 8 outputs, status-tagged (under peer review / accepted / preprint / in preparation / draft / published) and color-coded.
-2. **`/now` updated** to mention three papers in flight, links to `/publications/`.
-3. **Nav** now includes a "Publications" link.
+1. **Publications surface** with all 8 outputs, status-tagged (under peer review / accepted / preprint / in preparation / draft / published) and color-coded. *Originally landed as `/publications`; in the May 2026 one-pager rebuild it became the `#publications` section on the home page (rendered from `src/components/home-sections.tsx`).*
+2. **`/now` updated** to mention three papers in flight, links to `#publications` on the home page.
+3. **Nav** includes a "Publications" link that scrolls to `#publications`.
 
 ---
 
@@ -43,7 +45,7 @@ I built the publications page with placeholders where I didn't have full info. Y
 | 7 | Gender disparities | Decide: keep listed as "draft" or hide until submitted? |
 | 8 | CHI EA 2017 | Confirm I have your name listed correctly ("incl. Furqan Arshad"). |
 
-Send me a single block with the corrections and I'll edit the publications array in [src/app/publications/page.tsx](src/app/publications/page.tsx).
+Send me a single block with the corrections and I'll edit the publications array in [src/components/home-sections.tsx](src/components/home-sections.tsx) (the `#publications` section on the home page; the standalone `/publications` page was removed in the one-pager rebuild). Note: the publications data is slated to move to `src/lib/data/` in a follow-up refactor — check there first if it's no longer in `home-sections.tsx`.
 
 ---
 
@@ -117,13 +119,13 @@ If you don't have one, set up scholar.google.com/citations?user=YOU. Even a 3-pa
 
 ### 6. Update LinkedIn featured section
 
-Pin the SSRN preprint, your `/publications` page, and your top 3 GitHub repos in LinkedIn's "Featured" section. That section is the first thing recruiters see after your headline.
+Pin the SSRN preprint, the home-page publications section (link to `https://furqan1pk.github.io/#publications`), and your top 3 GitHub repos in LinkedIn's "Featured" section. That section is the first thing recruiters see after your headline.
 
 ---
 
 ## What this changes about the original review
 
-The hiring-manager review (May 7) flagged "no publications surfaced" as a yellow concern. That concern is now mostly resolved — once you fill in the titles and we deploy, the publications signal goes from "implied" to "verifiable." Combined with the strengthened GitHub side (neuro-judge polished, profile README updated, portfolio overhaul shipped), you've closed roughly 60% of the credibility gap that review identified.
+The hiring-manager review (May 7) flagged "no publications surfaced" as a yellow concern. That concern is now mostly resolved — once you fill in the titles and we deploy, the publications signal goes from "implied" to "verifiable." (Publications now live as the `#publications` anchor on the home page after the one-pager rebuild.) Combined with the strengthened GitHub side (neuro-judge polished, profile README updated, portfolio overhaul shipped), you've closed roughly 60% of the credibility gap that review identified.
 
 The remaining gaps are:
 
@@ -135,4 +137,4 @@ Do those three this month and the gap is essentially closed.
 
 ---
 
-_Written 2026-05-08. Companion to PORTFOLIO_PLAN.md._
+_Written 2026-05-08. Updated 2026-05-23 to reflect the one-pager rebuild (publications now at `#publications` on the home page). Companion to PORTFOLIO_PLAN.md._

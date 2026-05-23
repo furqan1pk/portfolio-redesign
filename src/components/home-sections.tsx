@@ -800,67 +800,6 @@ export function Experience() {
 }
 
 /* ────────────────────────────────────────────────────────────
-   Photography placeholder
-──────────────────────────────────────────────────────────── */
-
-export function Photography() {
-  const tiles = [
-    { hue: 30, label: "Lahore — golden hour" },
-    { hue: 215, label: "Davis — winter light" },
-    { hue: 145, label: "Berlin — architecture" },
-    { hue: 280, label: "Boston — harbor dusk" },
-  ];
-  return (
-    <section className="qd-section" id="photo">
-      <div className="qd-wrap">
-        <div className="qd-section-head">
-          <div className="qd-tag">Off-hours</div>
-          <h2 className="qd-h2">When I'm not training models, I'm <em>shooting</em>.</h2>
-          <p className="qd-sub">A second discipline I take seriously.</p>
-        </div>
-        <div className="grid gap-4 grid-cols-2 md:grid-cols-4 mb-10">
-          {tiles.map((t, i) => (
-            <div key={i} className="flex flex-col">
-              <div
-                className="aspect-[4/5] rounded-2xl flex items-center justify-center text-white/60"
-                style={{
-                  background: `linear-gradient(135deg, hsl(${t.hue} 25% 32%), hsl(${(t.hue + 30) % 360} 18% 22%))`,
-                }}
-              >
-                <svg viewBox="0 0 60 60" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="1.2">
-                  <rect x="6" y="12" width="48" height="36" rx="3" />
-                  <circle cx="30" cy="30" r="9" />
-                  <circle cx="44" cy="20" r="1.5" fill="currentColor" />
-                </svg>
-              </div>
-              <div className="mt-3 font-mono text-[11px] flex items-baseline gap-2" style={{ color: "var(--qd-ink-2)" }}>
-                <span className="rounded px-1.5 py-0.5 text-[9px]" style={{ background: "var(--qd-ink)", color: "var(--qd-paper)" }}>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {t.label}
-              </div>
-            </div>
-          ))}
-        </div>
-        <a
-          href="https://www.instagram.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block text-center text-[20px] italic border-b py-2 max-w-md mx-auto"
-          style={{
-            color: "var(--qd-ink)",
-            fontFamily: "var(--qd-serif)",
-            borderColor: "var(--qd-rule-strong)",
-          }}
-        >
-          View the full feed on Instagram →
-        </a>
-      </div>
-    </section>
-  );
-}
-
-/* ────────────────────────────────────────────────────────────
    Contact
 ──────────────────────────────────────────────────────────── */
 

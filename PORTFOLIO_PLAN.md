@@ -4,6 +4,8 @@ A backlog of everything missing from the portfolio + GitHub presence to convert 
 
 Each task is **self-contained** — copy the prompt block into a fresh Claude session and it should be enough context to execute.
 
+> **Status as of 2026-05-23:** The portfolio is now a one-page site at https://furqan1pk.github.io/ with a `PrismaHero` ("Furqan*" cinematic video) over a sage-accented one-pager (Lede, Metrics, CostStudy, Work, Publications, Experience, Contact). Other routes that exist: `/writing/` (6 posts), `/writing/[slug]/`, `/resume/`, `/uses/`, `/now/`, and `/projects/[slug]/` (neuro-judge, aiden-risk, ml-job-agent). The standalone `/publications/`, `/projects/` index, and `/about/` routes no longer exist — publications are now the `#publications` anchor on the home page; projects live in the Work section. Most of the original tasks shipped; remaining items are marked **Pending** below.
+
 ---
 
 ## Part 1 — The thesis your site needs to project
@@ -26,39 +28,39 @@ Every page, hero, and CTA should reinforce one of those three pillars. If a sect
 
 ## Part 2 — Target information architecture
 
+**Shipped (2026-05).** The architecture diverged from the original plan into a one-pager + supporting routes. Current state:
+
 ```
-/                    Hero (Pillar 1) → Featured projects (Pillar 2) → Recent writing (Pillar 3) → CTA
-/projects            Grid of all projects, filterable by domain
-/projects/[slug]     Case study with metrics, architecture, lessons
-/writing             Blog index, categorized
-/writing/[slug]      MDX post
-/about               Story, photo, two-MS narrative, contact
-/uses                Tools / hardware / dev setup (the vibe-coding angle)
-/now                 What I'm working on right now (single source-of-truth markdown)
-/resume              Inline resume + PDF download (currently buried)
+/                    PrismaHero + one-pager (Lede, Metrics, CostStudy, Work,
+                     Publications, Experience, Contact). Replaces the
+                     originally-planned /publications, /projects index, and /about.
+/projects/[slug]     Case studies (neuro-judge, aiden-risk, ml-job-agent).
+/writing             Blog index.
+/writing/[slug]      MDX post (6 posts shipped).
+/uses                Tools / hardware / dev setup.
+/now                 What I'm working on right now.
+/resume              Embedded resume PDF.
 ```
 
-What to delete:
-- The empty "Blog (Upcoming)" placeholder section on the homepage
-- The `/v2` route (or document why it exists)
-- Phone number anywhere public
-- Any project tile that doesn't link to a real artifact
+Routes intentionally NOT built (or removed): `/projects` index (Work section on home page replaces it), `/publications` (now the `#publications` anchor on the home page), `/about` (being deleted now).
+
+What was deleted: empty Blog placeholder, public phone number, `/v2` route (kept on disk as `_v2` so Next.js ignores it).
 
 ---
 
 ## Part 3 — Content gaps (what to write)
 
-You should publish **5 blog posts in 30 days**. None need to be long — 600-1200 words each. The act of having recent dated posts is half the win.
+**All 5 blog posts shipped (May 2026).** Live at `content/writing/*.mdx`.
 
-| # | Title | Pillar | Status | Source material |
+| # | Title | Pillar | Status | File |
 |---|---|---|---|---|
-| 1 | I cut LLM eval cost 96% by changing my unit of reasoning | 1 | TODO | Wayfair work, scrubbed |
-| 2 | Vibe coding five projects in eight weeks: a working method | 3 | TODO | Personal experience with `neuro-judge`, `aiden-risk`, etc. |
-| 3 | `neuro-judge`: building an LLM-as-Judge framework you can actually trust | 1 | TODO | The repo |
-| 4 | What 100+ neural recordings taught me about feature engineering | 2 | TODO | Moxon Lab work |
-| 5 | How I made a job-search agent score 200 jobs for under $0.50 | 1 + 3 | TODO | `ml-job-agent` repo |
+| 1 | I cut LLM eval cost 96% by changing my unit of reasoning | 1 | **Shipped** | `content/writing/llm-eval-cost-reduction.mdx` |
+| 2 | Vibe coding five projects in eight weeks: a working method | 3 | **Shipped** | `content/writing/vibe-coding-method.mdx` |
+| 3 | `neuro-judge`: building an LLM-as-Judge framework you can actually trust | 1 | **Shipped** | `content/writing/neuro-judge.mdx` |
+| 4 | What 100+ neural recordings taught me about feature engineering | 2 | **Shipped** | `content/writing/neural-spike-feature-engineering.mdx` |
+| 5 | How I made a job-search agent score 200 jobs for under $0.50 | 1 + 3 | **Shipped** | `content/writing/ml-job-agent.mdx` |
 
-Stretch: a 6th post on **how you use Claude Code for vibe coding** — your `.claude/` setup, hooks, custom agents, what works, what doesn't. This is exactly the kind of post AI-tooling companies are screening for in 2026.
+Stretch (still pending): a 6th post on **how you use Claude Code for vibe coding** — your `.claude/` setup, hooks, custom agents, what works, what doesn't. This is exactly the kind of post AI-tooling companies are screening for in 2026.
 
 ---
 
@@ -69,6 +71,8 @@ Each subtask is a self-contained unit of work with a copy-pasteable prompt. Work
 ---
 
 ### Task 1 — Update GitHub profile README
+
+**Status: Shipped (May 2026).** Profile README rewritten and live at github.com/furqan1pk. Prompt kept below for reference.
 
 **Why:** Your profile bio says you're at UC Davis. You've been at Wayfair for 8 months. Recruiters Google your name and land here first.
 
@@ -113,6 +117,8 @@ Output the full README.md content, ready to paste.
 
 ### Task 2 — Repin GitHub repos
 
+**Status: Pending.** Manual GitHub UI action — not yet confirmed done. Verify the 6 pins listed below are in place at github.com/furqan1pk.
+
 **Why:** Your current pins make you look like a stats student, not an MLS II. Best work is unpinned.
 
 **Files affected:** None (manual GitHub UI action)
@@ -133,6 +139,8 @@ Output the full README.md content, ready to paste.
 ---
 
 ### Task 3 — Strip the live portfolio of dead weight
+
+**Status: Shipped (May 2026).** Empty Blog section removed, phone number scrubbed, `/v2` archived as `_v2` (Next ignores leading-underscore dirs). The home page was later rebuilt as a one-pager, replacing the original component set entirely.
 
 **Why:** Empty "upcoming" blog posts and a placeholder /v2 route make the site read as provisional.
 
@@ -176,6 +184,8 @@ Report back the diff summary: which files changed and why. Do not commit or push
 
 ### Task 4 — Deploy the new Prisma hero to production
 
+**Status: Shipped (May 2026).** PrismaHero is live at https://furqan1pk.github.io/. Deploy now runs via `scripts/deploy.sh` (see Task 20).
+
 **Why:** We built it locally; the live site still has the old Ferrari hero. Recruiters who clicked the résumé link today saw the old version.
 
 **Files affected:**
@@ -218,6 +228,8 @@ Treat the Pages repo as production. No --force pushes. No skipping hooks.
 ---
 
 ### Task 5 — Add a `/writing` route with MDX support
+
+**Status: Shipped (May 2026).** `/writing` index + `/writing/[slug]` MDX pipeline live; 6 posts in `content/writing/`.
 
 **Why:** A blog is the single highest-leverage surface for an ML candidate. Having a working route (even with one post) signals you publish.
 
@@ -283,6 +295,8 @@ tasks.
 
 ### Task 6 — Write Blog Post 1: "I cut LLM eval cost 96% by changing my unit of reasoning"
 
+**Status: Shipped (May 2026).** Live at `/writing/llm-eval-cost-reduction/`.
+
 **Why:** This post anchors Pillar 1. Even scrubbed of Wayfair specifics, the conceptual move (whole-product reasoning vs tag-batch) is publishable and uniquely yours.
 
 **Files affected:** `portfolio-next/content/writing/llm-eval-cost-reduction.mdx`
@@ -347,6 +361,8 @@ Output the full MDX file ready to commit.
 ---
 
 ### Task 7 — Write Blog Post 2: "Vibe coding five projects in eight weeks"
+
+**Status: Shipped (May 2026).** Live at `/writing/vibe-coding-method/`.
 
 **Why:** This is your Pillar 3 anchor. AI-native companies (Anthropic, Vercel, Cursor) explicitly screen for candidates who use AI tools well. Most ML candidates don't talk about this; you'll stand out.
 
@@ -414,6 +430,8 @@ Output the full MDX file.
 
 ### Task 8 — Write Blog Post 3: neuro-judge case study
 
+**Status: Shipped (May 2026).** Live at `/writing/neuro-judge/`.
+
 **Why:** Backs up the LLMaaJ résumé bullet with a public artifact + walkthrough.
 
 **Files affected:** `portfolio-next/content/writing/neuro-judge.mdx`
@@ -464,6 +482,8 @@ Output the full MDX file.
 ---
 
 ### Task 9 — Write Blog Post 4: neuroscience x feature engineering
+
+**Status: Shipped (May 2026).** Live at `/writing/neural-spike-feature-engineering/`.
 
 **Why:** Pillar 2 anchor. Differentiates you from generic ML candidates and substantiates the BCI claim.
 
@@ -525,6 +545,8 @@ Output the full MDX file.
 
 ### Task 10 — Write Blog Post 5: ml-job-agent walkthrough
 
+**Status: Shipped (May 2026).** Live at `/writing/ml-job-agent/`.
+
 **Why:** Pillar 1 + 3. Demonstrates cost discipline + vibe-coded delivery.
 
 **Files affected:** `portfolio-next/content/writing/ml-job-agent.mdx`
@@ -578,6 +600,8 @@ Output the full MDX file.
 
 ### Task 11 — Add a `/uses` page
 
+**Status: Shipped (May 2026).** Live at `/uses/`. Note: the home page no longer uses the original PrismaHero nav structure with a `navItems` array — nav was reworked alongside the one-pager build, so the "place between Skills and Contact" instruction below is obsolete.
+
 **Why:** Lightweight, on-trend (lots of senior engineers have these), strong vibe-coding signal.
 
 **Files affected:** `portfolio-next/src/app/uses/page.tsx`
@@ -623,6 +647,8 @@ Output the full page.tsx and the diff for prisma-hero.tsx.
 ---
 
 ### Task 12 — Add a `/now` page
+
+**Status: Shipped (May 2026).** Live at `/now/`, source at `content/now.md`.
 
 **Why:** "Now" pages (nownownow.com) are a tiny but resonant signal of being currently active. Single-source-of-truth markdown means it's trivial to keep updated.
 
@@ -674,6 +700,8 @@ Output the full now.md, the page.tsx, and the prisma-hero.tsx diff.
 ---
 
 ### Task 13 — Clean up the MigrainePrediction repo
+
+**Status: Shipped (May 2026).** Repo cleaned: renames, .gitignore, nbstripout pass, README typo fixed, Results + Quick start sections added.
 
 **Why:** It's pinned (or about to be pinned). Right now it's hurting the impression: 61 MB, duplicate filenames, committed checkpoints, typos.
 
@@ -730,6 +758,8 @@ Do NOT run git push. Do NOT skip hooks.
 
 ### Task 14 — Add a benchmark + architecture diagram to neuro-judge
 
+**Status: Shipped (May 2026).** neuro-judge README polished with the benchmark/architecture additions.
+
 **Why:** It's your strongest artifact and it's about to be your main pinned repo. Make the README convince a skeptical reader in 30 seconds.
 
 **Files affected:** `furqan1pk/neuro-judge` repo
@@ -774,12 +804,14 @@ Show me the diff. Do not push without my review.
 
 ### Task 15 — Wire up case study pages for top 3 projects
 
+**Status: Shipped (May 2026).** Case studies live at `/projects/neuro-judge/`, `/projects/aiden-risk/`, `/projects/ml-job-agent/`. Note: the original `/projects` index route is NOT shipped (intentionally) — the home page Work section replaces it. `src/components/Projects.tsx` no longer exists; project data is currently hardcoded inside `src/components/home-sections.tsx` (pending refactor to `src/lib/data/`).
+
 **Why:** Project tiles on the portfolio currently dead-end. Hiring managers want to drill in.
 
 **Files affected:**
 - `portfolio-next/src/app/projects/[slug]/page.tsx`
 - `portfolio-next/content/projects/*.mdx`
-- `portfolio-next/src/components/Projects.tsx` (link tiles to case studies)
+- `portfolio-next/src/components/home-sections.tsx` (Work section; not the old `Projects.tsx`)
 
 **Prompt:**
 
@@ -833,6 +865,8 @@ Do NOT add a comments section, view counter, or any dynamic feature. Static only
 
 ### Task 16 — Open Graph + meta tags for social sharing
 
+**Status: Shipped (May 2026).** OG + Twitter Card metadata wired in `src/app/layout.tsx`; OG image generated via `src/app/opengraph-image.tsx`.
+
 **Why:** When someone shares your portfolio link in Slack/Twitter/email, the preview should be polished. Right now it's probably blank.
 
 **Files affected:** `portfolio-next/src/app/layout.tsx`, `portfolio-next/public/og.png`, per-page metadata
@@ -881,6 +915,8 @@ Output the layout.tsx diff and any new files.
 
 ### Task 17 — Add a `/resume` route + nav link
 
+**Status: Shipped (May 2026).** Embedded PDF route live at `/resume/`.
+
 **Why:** Currently the resume PDF is at `/assets/resume/Furqan_Arshad_Resume.pdf` — buried. Hiring managers want to grab the PDF in one click.
 
 **Files affected:** `portfolio-next/src/app/resume/page.tsx`, `portfolio-next/public/assets/resume/`
@@ -916,6 +952,8 @@ Output the new page.tsx and the prisma-hero.tsx diff.
 ---
 
 ### Task 18 — Add lightweight analytics
+
+**Status: Shipped (May 2026).** Plausible script live in `src/app/layout.tsx`.
 
 **Why:** You need to know if the site is working — which posts get read, what bounce rate looks like. Without this, you're guessing.
 
@@ -956,9 +994,9 @@ Output the layout.tsx diff.
 
 ### Task 19 — Replace generic Ferrari hero permanently
 
-**Why:** The Ferrari frame-scrub is on every fifth designer portfolio. It's mood without meaning.
+**Status: Superseded (May 2026).** Hero is now the cinematic "Furqan*" PrismaHero (dark cream-on-navy video), not the Ferrari frame-scrub OR the originally-proposed token-stream / neural-raster / cost-curve options. The three options below are no longer planned — leave them archived. If a future hero refresh happens, treat this section as historical context, not a backlog item.
 
-**Status:** Partial — we've already built the Prisma hero locally. This task is the next-iteration version.
+**Why:** The Ferrari frame-scrub is on every fifth designer portfolio. It's mood without meaning.
 
 **Files affected:**
 - `portfolio-next/src/components/ui/prisma-hero.tsx` (replace video)
@@ -1021,6 +1059,8 @@ Output the prisma-hero.tsx diff and any new helper files.
 
 ### Task 20 — Add a deploy script
 
+**Status: Shipped (May 2026).** Lives at `portfolio-next/scripts/deploy.sh`.
+
 **Why:** Right now deploying is "build, copy out/, commit, push" with manual steps. After the third deploy you'll skip steps and break the live site. Automate now.
 
 **Files affected:** `portfolio-next/scripts/deploy.sh`, `portfolio-next/package.json`
@@ -1074,6 +1114,8 @@ there are uncommitted source changes.
 
 ### Task 21 — RSS feed for /writing
 
+**Status: Shipped (May 2026).** Feed built via `portfolio-next/scripts/build-feed.mjs`.
+
 **Why:** Once you have 3+ posts, an RSS feed is a tiny lift that lets readers (and Hacker News bots) follow you. Costs you nothing.
 
 **Files affected:** `portfolio-next/src/app/feed.xml/route.ts` or static gen
@@ -1116,38 +1158,12 @@ Output the new script and the layout.tsx + package.json diffs.
 
 ## Part 5 — Suggested execution order
 
-If you do these in this order you unblock the most value early:
+**Weeks 1–4 are done.** All cleanup, writing infrastructure, blog posts, case study pages, polish routes, OG tags, Plausible, deploy script, and RSS shipped in May 2026. The hero was replaced with the cinematic PrismaHero rather than any of the three Task 19 options.
 
-**Week 1 (mostly cleanup, high-leverage)**
-- Task 1 — GitHub README (15 min)
-- Task 2 — Repin (5 min)
-- Task 3 — Strip dead weight (30 min)
-- Task 4 — Deploy new hero (20 min)
-- Task 13 — Clean MigrainePrediction (1 hr)
-- Task 14 — neuro-judge polish (45 min)
+**What's left from the original 21 tasks:**
 
-**Week 2 (writing infrastructure + first post)**
-- Task 5 — Add /writing route (2-3 hrs)
-- Task 6 — Blog post 1 (2 hrs)
-- Task 7 — Blog post 2 (2 hrs)
-- Task 16 — OG tags (1 hr)
-
-**Week 3 (case studies + remaining posts)**
-- Task 15 — Case study pages (3 hrs)
-- Task 8 — Blog post 3 (1.5 hrs)
-- Task 9 — Blog post 4 (2 hrs)
-- Task 10 — Blog post 5 (1.5 hrs)
-
-**Week 4 (polish)**
-- Task 11 — /uses page (45 min)
-- Task 12 — /now page (45 min)
-- Task 17 — /resume route (30 min)
-- Task 18 — Plausible (15 min)
-- Task 20 — Deploy script (45 min)
-- Task 21 — RSS (30 min)
-
-**Stretch**
-- Task 19 — New hero visual (3-5 hrs depending on which option you pick)
+- Task 2 — Verify GitHub pins are in place (5 min, manual UI).
+- Stretch blog post: "How I use Claude Code for vibe coding" (from Part 3).
 
 ---
 
@@ -1177,4 +1193,4 @@ If after 8 weeks nothing has changed in your application response rate, the issu
 
 ---
 
-_Document last updated 2026-05-07. Maintained by Furqan + Claude._
+_Document last updated 2026-05-23 (audit pass to mark shipped tasks). Original plan written 2026-05-07. Maintained by Furqan + Claude._
