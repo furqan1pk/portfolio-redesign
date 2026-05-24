@@ -53,7 +53,7 @@ const CREAM = "#E1E0CC";
 const PrismaHero = () => {
   return (
     <section className="h-screen w-full">
-      <div className="relative h-full w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-[#0c0e1a]">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-[var(--qd-paper)]">
 
         <video
           autoPlay
@@ -118,7 +118,7 @@ const PrismaHero = () => {
                   style={{
                     fontFamily: "var(--font-serif), Georgia, serif",
                     fontStyle: "italic",
-                    color: "#E1E0CC",
+                    color: "var(--qd-ink)",
                     fontWeight: 500,
                   }}
                 >

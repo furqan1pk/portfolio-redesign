@@ -248,7 +248,7 @@ export default function WritingIndex() {
   const posts = getAllPosts();
 
   return (
-    <main className="min-h-screen bg-[#0c0e1a] px-6 py-16 text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-16 text-[#f0f0f8]">
       <div className="mx-auto max-w-5xl">
         <Link
           href="/"
@@ -261,13 +261,13 @@ export default function WritingIndex() {
         <header className="mt-6 mb-12">
           <h1
             className="text-5xl font-medium tracking-[-0.04em]"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             Writing
           </h1>
           <p
             className="mt-4 max-w-xl text-base"
-            style={{ color: "rgba(225, 224, 204, 0.65)" }}
+            style={{ color: "var(--qd-ink-2)" }}
           >
             Notes on production GenAI, vibe-coded side projects, and lessons
             from neural decoding.
@@ -284,7 +284,7 @@ export default function WritingIndex() {
                 href={`/writing/${p.frontmatter.slug}/`}
                 className="group flex flex-col overflow-hidden rounded-xl border transition-colors hover:border-[rgba(225,224,204,0.3)]"
                 style={{
-                  borderColor: "rgba(225, 224, 204, 0.1)",
+                  borderColor: "var(--qd-rule)",
                   background: "rgba(225, 224, 204, 0.02)",
                 }}
               >
@@ -310,7 +310,7 @@ export default function WritingIndex() {
                   </div>
                   <h2
                     className="mt-2 text-lg font-medium leading-snug tracking-tight"
-                    style={{ color: "#E1E0CC" }}
+                    style={{ color: "var(--qd-ink)" }}
                   >
                     {p.frontmatter.title}
                   </h2>

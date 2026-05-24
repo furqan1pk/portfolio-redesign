@@ -34,7 +34,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const fm = project.frontmatter;
 
   return (
-    <main className="min-h-screen bg-[#0c0e1a] px-6 py-20 text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-20 text-[#f0f0f8]">
       <article className="mx-auto max-w-2xl">
         <Link
           href="/#projects"
@@ -55,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </div>
           <h1
             className="mt-3 text-5xl font-medium leading-[1.05] tracking-[-0.04em]"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             {fm.title}
           </h1>
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
               </div>
               <div
                 className="mt-1 text-sm font-medium"
-                style={{ color: "#E1E0CC" }}
+                style={{ color: "var(--qd-ink)" }}
               >
                 {m.value}
               </div>
@@ -96,7 +96,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
               key={t}
               className="rounded-full border px-3 py-1 text-xs"
               style={{
-                borderColor: "rgba(225, 224, 204, 0.18)",
+                borderColor: "var(--qd-rule-strong)",
                 color: "rgba(225, 224, 204, 0.75)",
               }}
             >

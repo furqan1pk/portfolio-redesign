@@ -40,7 +40,7 @@ export default async function Post({ params }: { params: Params }) {
   if (!post) notFound();
 
   return (
-    <main className="min-h-screen bg-[#0c0e1a] px-6 py-20 text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-20 text-[#f0f0f8]">
       <article className="mx-auto max-w-2xl">
         <Link
           href="/writing/"
@@ -67,7 +67,7 @@ export default async function Post({ params }: { params: Params }) {
           </div>
           <h1
             className="mt-4 text-4xl font-medium leading-[1.1] tracking-[-0.03em] sm:text-5xl"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             {post.frontmatter.title}
           </h1>

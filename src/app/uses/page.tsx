@@ -77,7 +77,7 @@ const groups: Group[] = [
 
 export default function Uses() {
   return (
-    <main className="min-h-screen bg-[#0c0e1a] px-6 py-20 text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-20 text-[#f0f0f8]">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
@@ -90,13 +90,13 @@ export default function Uses() {
         <header className="mt-6 mb-14">
           <h1
             className="text-5xl font-medium tracking-[-0.04em]"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             Uses
           </h1>
           <p
             className="mt-4 max-w-xl text-base"
-            style={{ color: "rgba(225, 224, 204, 0.65)" }}
+            style={{ color: "var(--qd-ink-2)" }}
           >
             Tools, languages, and AI gear I reach for daily. Inspired by the{" "}
             <a
@@ -127,7 +127,7 @@ export default function Uses() {
                     key={it.name}
                     className="grid grid-cols-1 gap-1 sm:grid-cols-[180px_1fr] sm:gap-6"
                   >
-                    <dt className="font-medium" style={{ color: "#E1E0CC" }}>
+                    <dt className="font-medium" style={{ color: "var(--qd-ink)" }}>
                       {it.name}
                     </dt>
                     <dd style={{ color: "rgba(225, 224, 204, 0.7)" }}>
@@ -142,7 +142,7 @@ export default function Uses() {
 
         <p
           className="mt-16 text-xs"
-          style={{ color: "rgba(225, 224, 204, 0.4)" }}
+          style={{ color: "var(--qd-ink-3)" }}
         >
           Last updated 2026-05-08.
         </p>

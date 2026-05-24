@@ -35,7 +35,7 @@ export default function NowPage() {
   const { date, content } = loadNow();
 
   return (
-    <main className="min-h-screen bg-[#0c0e1a] px-6 py-20 text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-20 text-[#f0f0f8]">
       <article className="mx-auto max-w-2xl">
         <Link
           href="/"
@@ -48,7 +48,7 @@ export default function NowPage() {
         <header className="mt-6 mb-10">
           <h1
             className="text-5xl font-medium tracking-[-0.04em]"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             Now
           </h1>

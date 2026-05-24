@@ -12,7 +12,7 @@ const LAST_UPDATED = "May 2026";
 
 export default function Resume() {
   return (
-    <main className="min-h-screen bg-[#0c0e1a] text-[#f0f0f8]">
+    <main className="min-h-screen bg-[var(--qd-paper)] text-[#f0f0f8]">
       <div className="mx-auto max-w-4xl px-6 py-12">
         <div className="flex items-center justify-between">
           <Link
@@ -26,7 +26,7 @@ export default function Resume() {
             href={PDF_PATH}
             download
             className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-transform hover:-translate-y-0.5"
-            style={{ backgroundColor: "#E1E0CC", color: "#000" }}
+            style={{ backgroundColor: "var(--qd-ink)", color: "#000" }}
           >
             <Download className="h-4 w-4" />
             Download PDF
@@ -36,7 +36,7 @@ export default function Resume() {
         <div className="mt-8 mb-4">
           <h1
             className="text-4xl font-medium tracking-[-0.03em]"
-            style={{ color: "#E1E0CC" }}
+            style={{ color: "var(--qd-ink)" }}
           >
             Resume
           </h1>

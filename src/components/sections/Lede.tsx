@@ -8,9 +8,9 @@ export function Lede() {
       <div className="qd-wrap">
         <div className="flex items-baseline justify-between mb-14">
           <span className="qd-tag inline-flex items-center gap-3">
-            <span className="relative inline-block h-2 w-2 rounded-full bg-[#8FB39E]">
+            <span className="relative inline-block h-2 w-2 rounded-full bg-[var(--qd-accent)]">
               <motion.span
-                className="absolute inset-0 rounded-full bg-[#8FB39E]"
+                className="absolute inset-0 rounded-full bg-[var(--qd-accent)]"
                 animate={{ scale: [1, 2, 1], opacity: [0.6, 0, 0.6] }}
                 transition={{ duration: 2.4, repeat: Infinity }}
               />

@@ -81,7 +81,7 @@ export function CostStudy() {
               style={{
                 fontFamily: "var(--qd-display)",
                 fontSize: "clamp(72px, 10vw, 128px)",
-                background: "linear-gradient(135deg, #E1E0CC 0%, #8FB39E 100%)",
+                background: "linear-gradient(135deg, var(--qd-ink) 0%, var(--qd-accent) 100%)",
                 WebkitBackgroundClip: "text",
                 backgroundClip: "text",
                 color: "transparent",
