@@ -7,7 +7,7 @@ import {
   Publications,
   Experience,
   Contact,
-} from "@/components/home-sections";
+} from "@/components/sections";
 
 export default function Home() {
   return (
