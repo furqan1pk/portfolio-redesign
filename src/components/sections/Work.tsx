@@ -156,7 +156,7 @@ export function Work() {
         <div className="qd-wrap">
           <div className="qd-section-head">
             <div className="qd-tag">Selected work</div>
-            <h2 className="qd-h2">A handful of projects I'm <em>proud of</em>.</h2>
+            <h2 className="qd-h2">A handful of projects I&apos;m <em>proud of</em>.</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-2">
             {production.map((p) => (

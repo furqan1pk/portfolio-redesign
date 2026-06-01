@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
     <main className="min-h-screen bg-[var(--qd-paper)] px-6 py-20 text-[#f0f0f8]">
       <article className="mx-auto max-w-2xl">
         <Link
-          href="/#projects"
+          href="/#work"
           className="text-xs tracking-widest"
           style={{ color: "rgba(225, 224, 204, 0.6)" }}
         >

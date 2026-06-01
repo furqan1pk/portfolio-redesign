@@ -1,5 +1,5 @@
 ---
-date: "2026-05-08"
+date: "2026-06-01"
 ---
 
 ## What I'm working on now
@@ -12,13 +12,18 @@ date: "2026-05-08"
 - [aiden-risk](https://github.com/furqan1pk/aiden-risk) — pushing it to a real demo with actual policy data.
 - This portfolio — adding writing and case studies. You're reading the result.
 
+**Papers landed recently:**
+
+- Springer Nature *[Discover Atmosphere](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6581360)* — plant-based indoor air purification in urban Pakistan, **published**.
+- IEEE IGARSS 2026 — *Remote Sensing of Urban Structure and Vegetation Effects on Atmospheric Pollutants*, **accepted** (manuscript #2186).
+- IEEE EMBS NER 2025 — *Role of Sensory and Motor LFPs in Encoding Time Intervals* (with the Moxon Lab at UC Davis), **accepted as poster**.
+- UW IMDS Symposium 2026 — PET-guided adaptive radiotherapy in metastatic NSCLC (with the Bowen/Gennari lab at UW), **poster accepted and selected for oral presentation**.
+
 **Papers in flight:**
 
-- NER 2025 manuscript — full paper from our IEEE EMBS NER 2025 poster (sensory/motor LFPs encoding time intervals) — co-author with the Moxon Lab at UC Davis. Writing now.
-- INIMAP paper — DARPA-funded implantable BP sensor; abstract written, draft ready, finalizing soon.
-- Springer Nature *Discover Atmosphere* submission on plant-based indoor air purification — under peer review (1 of 5 reviewer reports in).
+- RSNA 2026 — full radiomics paper on the NSCLC work above, **submitted**; decisions late July.
 
-See the [publications page](/publications/) for the full list.
+See the [publications section on the homepage](/#publications) for the full list.
 
 **Reading:** _Why Greatness Cannot Be Planned_ (Stanley & Lehman). Has been informing how I think about side-project selection — the projects that turn out to matter are rarely the ones I would have planned.
 
@@ -26,4 +31,4 @@ See the [publications page](/publications/) for the full list.
 
 ---
 
-_Updated 2026-05-08. Inspired by Derek Sivers' [/now](https://nownownow.com/about) page._
+_Updated 2026-06-01. Inspired by Derek Sivers' [/now](https://nownownow.com/about) page._

@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 const PDF_PATH = "/assets/resume/Furqan_Arshad_Resume.pdf";
-const LAST_UPDATED = "May 2026";
+const LAST_UPDATED = "June 2026";
 
 export default function Resume() {
   return (

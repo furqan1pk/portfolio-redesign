@@ -60,7 +60,7 @@ export function Lede() {
             }}
           >
             ML Scientist II at Wayfair. Background spans LLMs, neural decoding, and
-            AR/VR — building production AI that's measured, evaluated, and
+            AR/VR — building production AI that&apos;s measured, evaluated, and
             unreasonably efficient.
           </p>
 

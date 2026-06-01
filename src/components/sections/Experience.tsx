@@ -8,7 +8,7 @@ export function Experience() {
       <div className="qd-wrap">
         <div className="qd-section-head">
           <div className="qd-tag">Trajectory</div>
-          <h2 className="qd-h2">Where I've <em>contributed</em>.</h2>
+          <h2 className="qd-h2">Where I&apos;ve <em>contributed</em>.</h2>
         </div>
         <ol className="list-none p-0 m-0">
           {EXPERIENCE.map((e, i) => (

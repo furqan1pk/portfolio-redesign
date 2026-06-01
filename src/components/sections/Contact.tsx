@@ -15,7 +15,7 @@ export function Contact() {
             color: "var(--qd-ink)",
           }}
         >
-          Let's build{" "}
+          Let&apos;s build{" "}
           <em
             className="not-italic"
             style={{
